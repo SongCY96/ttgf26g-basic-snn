@@ -1,47 +1,14 @@
-# Sample testbench for a Tiny Tapeout project
+# Simulation
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
-
-## Setting up
-
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
-
-## How to run
-
-To run the RTL simulation:
+With Icarus Verilog and Python installed, run the same RTL checks as GitHub Actions.
 
 ```sh
-make -B
+python -m pip install -r test/requirements.txt
+cd test
+make
+python -m cocotb_tools.check_results results.xml
 ```
 
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
+Open `tb.fst` in GTKWave or Surfer to see the clock, accepted inputs, registered product, signed accumulator, completed window sum, neuron index, integrated potential, spike, membrane, output selector and completion signals. Select signed decimal for signed arithmetic signals.
 
-Then run:
-
-```sh
-make -B GATES=yes
-```
-
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
-
-```sh
-make -B FST=
-```
-
-This will generate `tb.vcd` instead of `tb.fst`.
-
-## How to view the waveform file
-
-Using GTKWave
-
-```sh
-gtkwave tb.fst tb.gtkw
-```
-
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+The cocotb suite compares both result selections and every status bit against the Python reference on each tested clock. Directed cases cover positive, negative and zero convolution, the exact firing threshold, leak across time steps, four independent membrane states and both pool values. A seeded stream covers all 128 pixel–weight codes, randomized valid gaps, enable gating, back-to-back windows, and reset during both accumulation and pending pool output.

@@ -1,0 +1,19 @@
+digraph snn {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=0.2, nodesep=0.32, ranksep=0.48];
+  node [shape=box, style="rounded,filled", color="#54738a", fillcolor="#eaf4fb", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.11"];
+  edge [color="#41647a", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+  input [label="Pixel [2:0]\nSigned weight [3:0]\nValid", fillcolor="#f3f6f8"];
+  mac [label="Shared MAC\nSigned product → 16-bit sum\n9 accepted pairs per window"];
+  lif [label="Leaky integrate-and-fire\nSum + floor(state / 2)\nFire at 64; reset or clamp"];
+  state [label="4 × 6-bit membrane states\nOne per spatial position", fillcolor="#f1eafb"];
+  pool [label="2 × 2 spike max pool\nOR of 4 spike bits", fillcolor="#eaf7ee"];
+  mux [label="Output select\nNeuron word or pooled bit", fillcolor="#f3f6f8"];
+  pins [label="9-bit result\nNeuron done · Pool done", fillcolor="#f3f6f8"];
+  input -> mac -> lif [weight=4];
+  lif -> state [label="update"];
+  state -> lif [label="previous"];
+  lif -> pool [label="spike"];
+  lif -> mux [label="spike + membrane"];
+  pool -> mux [label="pooled spike"];
+  mux -> pins;
+}
