@@ -10,6 +10,7 @@ The host supplies one 3-bit unsigned pixel and one signed 4-bit kernel weight pe
 - [Verilog source](src/)
 - [Python reference model and cocotb tests](test/)
 - [Wokwi circuit JSON and switch guide](wokwi/)
+- [GF180 timing, area, power and physical verification](docs/implementation.md)
 - [GitHub Actions](https://github.com/SongCY96/ttgf26g-basic-snn/actions)
 - [GF180 layout viewer](https://songcy96.github.io/ttgf26g-basic-snn/)
 

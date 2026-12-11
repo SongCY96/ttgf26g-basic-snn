@@ -41,6 +41,7 @@
   "CTS_ROOT_BUFFER": "gf180mcu_fd_sc_mcu7t5v0__clkbuf_8",
   "CTS_SINK_CLUSTERING_SIZE": 12,
   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 100,
+  "CTS_DISTANCE_BETWEEN_BUFFERS": 22,
 
   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
 
